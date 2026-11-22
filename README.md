@@ -24,6 +24,8 @@ Voir [la planification](docs/PLANIFICATION.md).
 
 Les exercices définissent les [rôles de Laura, Hugo, Marc et Claudia et le parcours de deux demandes](docs/ROLES_ET_PARCOURS.md).
 
+L'[exercice 3 détaille les permissions et les états proposés](docs/PERMISSIONS_ET_ETATS.md), avant rédaction des contrats et implémentation.
+
 La sécurité est intégrée dès la conception : voir le [plan de sécurité et les menaces](docs/SECURITE.md). Ces protections sont planifiées, pas encore implémentées.
 
 ## Vue d'ensemble en croquis

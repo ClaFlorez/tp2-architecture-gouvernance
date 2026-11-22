@@ -128,4 +128,4 @@ Pour rendre l'exercice cohérent, Hugo dispose d'un autre appareil autorisé dep
 3. Claudia affecte les deux demandes à Marc : les deux deviennent ASSIGNED si les vérifications et l'enregistrement réussissent.
 4. Laura envoie un titre composé uniquement d'espaces : création refusée, aucune demande ajoutée.
 
-Étape suivante : définir précisément les transitions d'état et les permissions de chaque opération, puis rédiger les contrats. Aucune application fonctionnelle n'est créée par cet exercice de conception.
+L'[exercice 3 : permissions et états](PERMISSIONS_ET_ETATS.md) propose maintenant une matrice détaillée et les transitions de la première version. Étape suivante : revoir ces choix puis rédiger les contrats. Aucune application fonctionnelle n'est créée par ces exercices de conception.

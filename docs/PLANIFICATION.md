@@ -9,6 +9,7 @@ Les schémas illustrent la conception proposée. La transaction, la reprise et l
 ## 1. Cadrage
 
 - Définir le contexte, les utilisateurs et la matrice des permissions.
+- Examiner la [matrice proposée et les transitions d'état](PERMISSIONS_ET_ETATS.md) : distinguer les obligations du sujet des simplifications de la première version.
 - Rôles retenus pour l'exercice : employé, agent et superviseur. Claudia est responsable de la gestion des demandes. Voir les [rôles et le parcours pratique](ROLES_ET_PARCOURS.md); les autres permissions restent à préciser.
 - Identifier le module de demandes comme propriétaire des données.
 - Confirmer les technologies autorisées avec l'enseignant.
