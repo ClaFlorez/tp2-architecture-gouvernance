@@ -64,6 +64,8 @@ Tout contrôle obligatoire en échec interdit le déploiement. Un pipeline ne do
 
 ## Sécurité du pipeline
 
+Les [contrôles détaillés des workflows YAML et la portabilité du déploiement](SECURITE_PIPELINE.md) complètent ce plan. Ils couvrent événements, permissions, secrets, actions, runners, injection, caches, artefacts et serveur cible.
+
 Permissions GitHub minimales, actions tierces épinglées à des commits vérifiés, absence de secrets dans les logs et artefacts, secrets limités aux déploiements de confiance. Ne pas exécuter du code de pull request non fiable avec des accès WHC. Tout déploiement de production doit correspondre au commit effectivement vérifié, pas à une branche mobile récupérée plus tard.
 
 ## Preuves à fournir
