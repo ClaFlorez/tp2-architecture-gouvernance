@@ -9,7 +9,7 @@ Les schémas illustrent la conception proposée. La transaction, la reprise et l
 ## 1. Cadrage
 
 - Définir le contexte, les utilisateurs et la matrice des permissions.
-- Rôles retenus pour l'exercice : employé, agent et superviseur. Sophie est responsable de la gestion des demandes. Voir les [rôles et le parcours pratique](ROLES_ET_PARCOURS.md); les autres permissions restent à préciser.
+- Rôles retenus pour l'exercice : employé, agent et superviseur. Claudia est responsable de la gestion des demandes. Voir les [rôles et le parcours pratique](ROLES_ET_PARCOURS.md); les autres permissions restent à préciser.
 - Identifier le module de demandes comme propriétaire des données.
 - Confirmer les technologies autorisées avec l'enseignant.
 - Définir les menaces, les permissions par ressource et l'authentification selon le [plan de sécurité](SECURITE.md). Intégrer les tests de sécurité pendant le développement.

@@ -12,15 +12,15 @@ Entreprise Boréale compte 30 employés. CLAUD·IA prépare un portail pour remp
 | --- | --- | --- |
 | Laura | Employée | Ses propres demandes, sans notes internes |
 | Marc | Agent informatique | Les demandes qui lui sont affectées |
-| Sophie | Responsable de la gestion des demandes (superviseure) | Les demandes de l'équipe qu'elle supervise |
+| Claudia | Responsable de la gestion des demandes (superviseure) | Les demandes de l'équipe qu'elle supervise |
 
 Un autre employé ne peut pas consulter la demande de Laura. L'appartenance à l'équipe et les affectations doivent être vérifiées côté serveur à partir de données de confiance. Le rôle seul ne donne pas accès à toutes les demandes de l'organisation.
 
-## Poste de Sophie
+## Poste de Claudia
 
 **Intitulé : responsable de la gestion des demandes de service.**
 
-Mission : organiser le travail de son équipe, attribuer les nouvelles demandes et contrôler leur clôture. Sophie est superviseure métier, sans être administratrice technique du système.
+Mission : organiser le travail de son équipe, attribuer les nouvelles demandes et contrôler leur clôture. Claudia est superviseure métier, sans être administratrice technique du système.
 
 ### Tâches
 
@@ -41,7 +41,7 @@ Mission : organiser le travail de son équipe, attribuer les nouvelles demandes 
 
 Le sujet exige que les notes internes soient réservées aux agents autorisés. Pour notre conception, la superviseure dispose aussi d'une permission interne explicite dans son équipe; confirmer cette interprétation avec l'enseignant si nécessaire. Les notes ne sont jamais envoyées aux employés dans les réponses API.
 
-## Espace de gestion envisagé pour Sophie
+## Espace de gestion envisagé pour Claudia
 
 Un tableau de demandes filtrable par état, limité à son équipe, puis une fiche de demande avec les informations utiles, l'agent affecté, les notes internes autorisées et les actions permises.
 
@@ -52,24 +52,24 @@ Actions initiales : consulter, filtrer, affecter une nouvelle demande, ajouter u
 | Étape | Acteur | Action | Résultat attendu |
 | --- | --- | --- | --- |
 | 1 | Laura | Créer « Pas de connexion Internet » avec une description | Demande créée avec état initial proposé NEW et propriétaire Laura |
-| 2 | Sophie | Consulter les nouvelles demandes de son équipe | REQ-001 est visible |
-| 3 | Sophie | Affecter REQ-001 à Marc, agent de son équipe | Affectation enregistrée; état proposé ASSIGNED |
+| 2 | Claudia | Consulter les nouvelles demandes de son équipe | REQ-001 est visible |
+| 3 | Claudia | Affecter REQ-001 à Marc, agent de son équipe | Affectation enregistrée; état proposé ASSIGNED |
 | 4 | Marc | Commencer le traitement | IN_PROGRESS, car une affectation existe |
 | 5 | Marc | Ajouter une note interne sur son intervention | Note accessible seulement aux personnes autorisées |
 | 6 | Marc | Déclarer le problème résolu | RESOLVED |
-| 7 | Sophie | Vérifier la résolution puis fermer | CLOSED |
+| 7 | Claudia | Vérifier la résolution puis fermer | CLOSED |
 | 8 | Laura | Consulter le suivi | État CLOSED visible, sans note interne |
 
 Ce parcours décrit le scénario principal retenu, pas un graphe complet des transitions. La consultation du suivi est prévue; aucune notification automatique ni validation obligatoire par Laura n'est ajoutée.
 
 ## Premiers critères d'acceptation
 
-- Sophie voit les demandes de son équipe et peut affecter une nouvelle demande à un agent de cette équipe.
+- Claudia voit les demandes de son équipe et peut affecter une nouvelle demande à un agent de cette équipe.
 - Marc ne voit pas REQ-001 avant son affectation et peut la consulter après.
 - Laura peut suivre REQ-001 sans obtenir de notes internes, y compris dans la réponse API.
 - Un autre employé ne peut pas lire REQ-001 en changeant son identifiant.
-- Sophie ne peut pas fermer REQ-001 avant RESOLVED.
+- Claudia ne peut pas fermer REQ-001 avant RESOLVED.
 - Marc ne peut pas fermer une demande, même RESOLVED.
-- Sophie ne peut pas consulter ou affecter une demande d'une autre équipe.
+- Claudia ne peut pas consulter ou affecter une demande d'une autre équipe.
 
 Ces critères guideront les contrats puis les tests. L'authentification, les autres permissions et le graphe complet des transitions restent à détailler.
