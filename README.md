@@ -22,6 +22,8 @@ Technologies envisagées : React et FastAPI, avec persistance en mémoire derri�
 
 Voir [la planification](docs/PLANIFICATION.md).
 
+La sécurité est intégrée dès la conception : voir le [plan de sécurité et les menaces](docs/SECURITE.md). Ces protections sont planifiées, pas encore implémentées.
+
 ## Vue d'ensemble en croquis
 
 Schémas de conception proposés, en style dessiné à la main et tons orange. Ils ne constituent pas une preuve d'implémentation.

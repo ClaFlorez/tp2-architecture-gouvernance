@@ -12,6 +12,7 @@ Les schémas illustrent la conception proposée. La transaction, la reprise et l
 - Rôles proposés : employé, agent et superviseur. Les droits détaillés restent à définir.
 - Identifier le module de demandes comme propriétaire des données.
 - Confirmer les technologies autorisées avec l'enseignant.
+- Définir les menaces, les permissions par ressource et l'authentification selon le [plan de sécurité](SECURITE.md). Intégrer les tests de sécurité pendant le développement.
 
 ### Fonctions obligatoires
 
