@@ -2,6 +2,12 @@
 
 Statut : cadrage fonctionnel; aucune interface ni autorisation encore implémentée.
 
+## Diagramme du parcours des deux demandes
+
+![Parcours de Laura et Hugo : création, affectation par Claudia, traitement par Marc et fermeture par Claudia](images/parcours-demandes-croquis.svg)
+
+Les deux demandes restent distinctes. Le schéma décrit le parcours principal proposé pour chacune, avec les états et les contrôles essentiels; il ne représente pas encore toutes les transitions possibles.
+
 ## Contexte fictif
 
 Entreprise Boréale compte 30 employés. CLAUD·IA prépare un portail pour remplacer le suivi des demandes informatiques par courriel. Toutes les personnes et les données de démonstration sont fictives.

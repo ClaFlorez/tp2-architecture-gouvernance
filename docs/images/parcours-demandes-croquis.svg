@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1400" viewBox="0 0 1100 1400" role="img" aria-labelledby="title desc">
+  <title id="title">Parcours de deux demandes de service</title>
+  <desc id="desc">Laura signale une panne Internet et Hugo un mot de passe ordinateur oublié. Après validation serveur, chaque demande suit son propre parcours : NEW, affectation par Claudia à Marc, ASSIGNED, traitement par Marc, IN_PROGRESS, résolution, RESOLVED puis fermeture par Claudia, CLOSED. Pour Hugo, vérifier l'identité avant la récupération d'accès. Les refus et échecs ne doivent pas être présentés comme des succès.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#b45309" stroke-width="1.5"/></marker>
+    <style>
+      text {font-family:'Segoe Print','Comic Sans MS',cursive;fill:#62300e}
+      .title {font-size:29px}.heading {font-size:22px}.label {font-size:18px}.small {font-size:16px}
+      .box {stroke:#c96b16;stroke-width:2.2;stroke-linejoin:round;fill:#ffecd1}
+      .line {fill:none;stroke:#b45309;stroke-width:2.2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="1400" fill="#fffaf3"/>
+  <text class="title" x="50" y="52">Deux demandes, un parcours de traitement</text>
+  <path d="M50 69 Q430 62 890 71" fill="none" stroke="#ed8b23" stroke-width="3"/>
+  <text class="label" x="50" y="105">CLAUD·IA · Exercice de conception · Données fictives</text>
+
+  <path class="box" d="M48 140 L517 136 L521 288 L51 292 Z"/>
+  <text class="heading" x="73" y="177">Laura · REQ-001</text>
+  <text class="label" x="73" y="212">Pas de connexion Internet</text>
+  <text class="small" x="73" y="245">Titre et description du problème</text>
+  <text class="small" x="73" y="273">Depuis un appareil disposant d'un accès</text>
+
+  <path class="box" d="M577 137 L1048 141 L1051 291 L580 287 Z"/>
+  <text class="heading" x="602" y="177">Hugo · REQ-002</text>
+  <text class="label" x="602" y="212">Ordinateur bloqué : mot de passe oublié</text>
+  <text class="small" x="602" y="245">Connexion au portail encore possible</text>
+  <text class="small" x="602" y="273">depuis un autre appareil autorisé</text>
+
+  <path class="line" d="M283 297 Q278 315 284 334"/>
+  <path class="line" d="M816 297 Q822 316 816 334"/>
+  <path class="box" d="M49 344 L1049 340 L1052 451 L51 455 Z" fill="#ffe0b0"/>
+  <text class="heading" x="76" y="377">Serveur · vérifier puis créer chaque demande</text>
+  <text class="label" x="76" y="410">Identité fiable + autorisation + titre et description non vides</text>
+  <text class="small" x="76" y="438">Identifiant attribué par le serveur · État initial proposé : NEW · Aucun agent</text>
+
+  <text class="small" x="50" y="490">Ci-dessous : même parcours appliqué séparément à REQ-001 et REQ-002.</text>
+  <path class="line" d="M1000 462 Q993 494 1000 520"/>
+
+  <path class="box" d="M50 531 L1049 527 L1051 620 L48 624 Z"/>
+  <text class="heading" x="75" y="563">Claudia · examiner et affecter à Marc</text>
+  <text class="label" x="75" y="594">Vérifier les permissions et l'équipe de la demande et de l'agent.</text>
+  <text class="small" x="75" y="615">Enregistrer ensemble l'agent et l'état ASSIGNED.</text>
+  <path class="line" d="M549 633 Q555 652 549 673"/>
+
+  <path class="box" d="M49 684 L1050 680 L1052 831 L51 835 Z"/>
+  <text class="heading" x="75" y="719">Marc · commencer le traitement → IN_PROGRESS</text>
+  <text class="label" x="75" y="751">REQ-001 : diagnostiquer la connexion et intervenir.</text>
+  <text class="label" x="75" y="781">REQ-002 : vérifier l'identité avant toute récupération d'accès.</text>
+  <text class="small" x="75" y="813">Suivre la procédure de l'entreprise ; aucun mot de passe ni code dans les notes.</text>
+  <path class="line" d="M549 843 Q542 861 549 882"/>
+
+  <path class="box" d="M51 893 L1048 889 L1051 978 L48 982 Z"/>
+  <text class="heading" x="75" y="928">Marc · enregistrer la résolution → RESOLVED</text>
+  <text class="label" x="75" y="961">Notes internes réservées aux personnes autorisées.</text>
+  <path class="line" d="M549 990 Q556 1010 549 1031"/>
+
+  <path class="box" d="M49 1042 L1050 1038 L1052 1129 L51 1133 Z"/>
+  <text class="heading" x="75" y="1076">Claudia · vérifier puis fermer → CLOSED</text>
+  <text class="label" x="75" y="1109">Fermeture réservée à la superviseure ; état RESOLVED obligatoire.</text>
+
+  <path d="M50 1171 Q540 1165 1049 1172" fill="none" stroke="#ed8b23" stroke-width="2"/>
+  <text class="heading" x="50" y="1209">À chaque étape</text>
+  <text class="label" x="50" y="1242">Permission refusée ou entrée invalide : action refusée, sans modification.</text>
+  <text class="label" x="50" y="1274">Panne de sauvegarde : erreur contrôlée ; aucun faux succès.</text>
+  <text class="label" x="50" y="1306">Laura suit REQ-001 ; Hugo suit REQ-002 ; aucune note interne visible.</text>
+  <text class="small" x="50" y="1344">Scénario principal proposé, pas un graphe complet des transitions.</text>
+  <text class="small" x="50" y="1372">Le portail suit les interventions ; il ne réinitialise pas lui-même les comptes.</text>
+</svg>
