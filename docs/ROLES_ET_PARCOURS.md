@@ -11,6 +11,7 @@ Entreprise Boréale compte 30 employés. CLAUD·IA prépare un portail pour remp
 | Personne | Poste | Périmètre de consultation |
 | --- | --- | --- |
 | Laura | Employée | Ses propres demandes, sans notes internes |
+| Hugo | Employé | Ses propres demandes, sans notes internes |
 | Marc | Agent informatique | Les demandes qui lui sont affectées |
 | Claudia | Responsable de la gestion des demandes (superviseure) | Les demandes de l'équipe qu'elle supervise |
 
@@ -51,7 +52,7 @@ Actions initiales : consulter, filtrer, affecter une nouvelle demande, ajouter u
 
 | Étape | Acteur | Action | Résultat attendu |
 | --- | --- | --- | --- |
-| 1 | Laura | Créer « Pas de connexion Internet » avec une description | Demande créée avec état initial proposé NEW et propriétaire Laura |
+| 1 | Laura | Créer « Pas de connexion Internet » avec une description | Demande créée avec état initial proposé NEW et Laura comme demandeuse |
 | 2 | Claudia | Consulter les nouvelles demandes de son équipe | REQ-001 est visible |
 | 3 | Claudia | Affecter REQ-001 à Marc, agent de son équipe | Affectation enregistrée; état proposé ASSIGNED |
 | 4 | Marc | Commencer le traitement | IN_PROGRESS, car une affectation existe |
@@ -73,3 +74,50 @@ Ce parcours décrit le scénario principal retenu, pas un graphe complet des tra
 - Claudia ne peut pas consulter ou affecter une demande d'une autre équipe.
 
 Ces critères guideront les contrats puis les tests. L'authentification, les autres permissions et le graphe complet des transitions restent à détailler.
+
+## Exercice 2 : deux demandes, de la création à l'affectation
+
+Objectif pédagogique : distinguer les données saisies, les valeurs déterminées par le serveur et les permissions. Les identifiants ci-dessous sont des exemples de démonstration, pas un format définitif.
+
+| Champ | REQ-001 | REQ-002 |
+| --- | --- | --- |
+| Demandeur | Laura | Hugo |
+| Titre | Pas de connexion Internet | Accès à un outil de travail |
+| Description | Depuis 8 h 30, mon ordinateur ne peut plus accéder aux outils de travail. | J'ai besoin d'accéder à l'outil de suivi pour réaliser mes tâches. |
+| Équipe | Équipe supervisée par Claudia | Même équipe |
+| État initial proposé | NEW | NEW |
+| Agent initial | Aucun | Aucun |
+
+Laura et Hugo sont les demandeurs. Le module de demandes reste le propriétaire des données au sens architectural : il définit les règles et contrôle les modifications.
+
+### A. Créer
+
+L'employé saisit le titre et la description. Le serveur obtient son identité et son équipe depuis une source de confiance, attribue l'identifiant et l'état initial, puis enregistre la demande. Dans cet exercice, chaque employé appartient à une seule équipe; le traitement de plusieurs équipes reste hors du scénario initial.
+
+La création nécessite une personne authentifiée et autorisée, un titre et une description non vides après suppression des espaces de début et de fin. Une entrée invalide ne produit aucune demande. Un échec d'enregistrement ne doit jamais être annoncé comme un succès. Le contrat précisera les limites de taille et les réponses.
+
+### B. Consulter
+
+| Acteur | Avant affectation | Après affectation des deux demandes à Marc |
+| --- | --- | --- |
+| Laura | REQ-001 uniquement | REQ-001 uniquement |
+| Hugo | REQ-002 uniquement | REQ-002 uniquement |
+| Marc | Aucune de ces demandes | REQ-001 et REQ-002 |
+| Claudia | Les deux, car elles appartiennent à son équipe | Les deux |
+
+Le serveur applique ces limites aux consultations individuelles et aux listes. Les notes internes sont exclues des réponses destinées aux employés.
+
+### C. Affecter
+
+Claudia ouvre chaque demande NEW et sélectionne Marc. Le serveur vérifie son rôle, son périmètre, l'appartenance de Marc à l'équipe et l'état de la demande. Pour le parcours initial, une affectation réussie enregistre ensemble l'agent et le nouvel état ASSIGNED. Ce changement doit rester cohérent même en cas d'échec.
+
+Affecter une demande d'accès à Marc ne lui donne pas automatiquement le droit de créer un compte ou d'accorder un privilège dans un système externe. Une éventuelle approbation d'accès devra être définie séparément; aucune intégration de provisionnement n'est incluse ici.
+
+### D. Vérifier la compréhension
+
+1. Hugo essaie de lire REQ-001 : accès refusé selon la politique retenue, sans divulgation de son contenu.
+2. Marc essaie de lire REQ-002 avant son affectation : accès refusé.
+3. Claudia affecte les deux demandes à Marc : les deux deviennent ASSIGNED si les vérifications et l'enregistrement réussissent.
+4. Laura envoie un titre composé uniquement d'espaces : création refusée, aucune demande ajoutée.
+
+Étape suivante : définir précisément les transitions d'état et les permissions de chaque opération, puis rédiger les contrats. Aucune application fonctionnelle n'est créée par cet exercice de conception.

@@ -22,7 +22,7 @@ Technologies envisagées : React et FastAPI, avec persistance en mémoire derri�
 
 Voir [la planification](docs/PLANIFICATION.md).
 
-Le premier exercice définit les [rôles de Laura, Marc et Claudia et leur parcours](docs/ROLES_ET_PARCOURS.md).
+Les exercices définissent les [rôles de Laura, Hugo, Marc et Claudia et le parcours de deux demandes](docs/ROLES_ET_PARCOURS.md).
 
 La sécurité est intégrée dès la conception : voir le [plan de sécurité et les menaces](docs/SECURITE.md). Ces protections sont planifiées, pas encore implémentées.
 
