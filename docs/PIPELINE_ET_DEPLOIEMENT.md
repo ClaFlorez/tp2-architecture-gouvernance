@@ -18,6 +18,7 @@ Conserver le code, le README, les contrats et les tests dans GitHub. Vérifier c
 
 | Événement | Contrôles | Déploiement |
 | --- | --- | --- |
+| Push sur une branche de travail codex/* | Contrôles du code, des tests, de la documentation et des workflows, sans secrets d'hébergement | Aucun |
 | Pull request vers staging | Format, lint, analyse statique, tests, build, documentation et contrôles de sécurité retenus | Aucun; aucun secret de déploiement transmis au code de PR |
 | Push sur staging | Même suite sur le commit exact poussé; production d'un artefact identifié par son SHA | Staging uniquement si tous les contrôles obligatoires réussissent |
 | Pull request de staging vers production | Vérifications sur le résultat de fusion proposé; vérifier aussi la branche source autorisée | Aucun |
@@ -63,6 +64,8 @@ Tout contrôle obligatoire en échec interdit le déploiement. Un pipeline ne do
 - Si une migration de stockage est nécessaire, prévoir sauvegarde, compatibilité et procédure de reprise avant publication. Le stockage en mémoire du TP ne convient pas à une démonstration durable nécessitant conservation des données.
 
 ## Sécurité du pipeline
+
+Le [scénario de collaboration et de contrôle des changements](COLLABORATION_ET_CONTROLES.md) précise le comportement attendu pour chaque développeur, les conflits, les nouveaux commits après approbation et les restrictions à configurer.
 
 Les [contrôles détaillés des workflows YAML et la portabilité du déploiement](SECURITE_PIPELINE.md) complètent ce plan. Ils couvrent événements, permissions, secrets, actions, runners, injection, caches, artefacts et serveur cible.
 

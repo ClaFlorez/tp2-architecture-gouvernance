@@ -26,6 +26,8 @@ Le [plan CI/CD staging vers production sur WHC](docs/PIPELINE_ET_DEPLOIEMENT.md)
 
 Les [exigences de sécurité des workflows YAML](docs/SECURITE_PIPELINE.md) définissent les protections prévues et le principe d'un déploiement adaptable à l'hébergement.
 
+Le [guide de collaboration et de contrôle des changements](docs/COLLABORATION_ET_CONTROLES.md) explique le flux prévu pour plusieurs développeurs, les conflits et les cas de refus. Les protections restent à configurer et vérifier.
+
 Les exercices définissent les [rôles de Laura, Hugo, Marc et Claudia et le parcours de deux demandes](docs/ROLES_ET_PARCOURS.md).
 
 L'[exercice 3 détaille les permissions et les états proposés](docs/PERMISSIONS_ET_ETATS.md), avant rédaction des contrats et implémentation.
