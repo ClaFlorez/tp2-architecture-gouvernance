@@ -22,6 +22,8 @@ Technologies envisagées : React et FastAPI, avec persistance en mémoire derri�
 
 Voir [la planification](docs/PLANIFICATION.md).
 
+Le [plan CI/CD staging vers production sur WHC](docs/PIPELINE_ET_DEPLOIEMENT.md) décrit les contrôles du code et du README, la première publication et les mises à jour. Il n'est pas encore configuré ni exécuté.
+
 Les exercices définissent les [rôles de Laura, Hugo, Marc et Claudia et le parcours de deux demandes](docs/ROLES_ET_PARCOURS.md).
 
 L'[exercice 3 détaille les permissions et les états proposés](docs/PERMISSIONS_ET_ETATS.md), avant rédaction des contrats et implémentation.

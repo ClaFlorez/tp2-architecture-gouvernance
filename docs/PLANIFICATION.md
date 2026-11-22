@@ -81,6 +81,8 @@ Chaque parcours relie interface, adaptateur de transport, cas d'utilisation, dom
 
 ## 7. Git et CI - livrable 7
 
+Exigence complémentaire du projet : préparer le [flux CI/CD staging vers production sur WHC](PIPELINE_ET_DEPLOIEMENT.md), avec vérifications du code et du README avant publication. La compatibilité de l'hébergement et les protections GitHub restent à vérifier.
+
 Conserver des commits compréhensibles. Configurer un pipeline avec installation, formatage, analyse statique ou lint, tests et build ou compilation. Un contrôle obligatoire en échec doit faire échouer le pipeline.
 
 Documenter les déclencheurs, l'ordre des contrôles, les vérifications locales, la différence entre Git et CI et le mécanisme empêchant l'intégration d'un changement défectueux. Vérifier les protections disponibles avant de les présenter comme actives. Fournir une preuve réelle d'exécution réussie.
