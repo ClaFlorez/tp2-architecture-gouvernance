@@ -1,0 +1,75 @@
+# Exercice pratique : rôles et parcours
+
+Statut : cadrage fonctionnel; aucune interface ni autorisation encore implémentée.
+
+## Contexte fictif
+
+Entreprise Boréale compte 30 employés. CLAUD·IA prépare un portail pour remplacer le suivi des demandes informatiques par courriel. Toutes les personnes et les données de démonstration sont fictives.
+
+## Répartition retenue pour l'exercice
+
+| Personne | Poste | Périmètre de consultation |
+| --- | --- | --- |
+| Laura | Employée | Ses propres demandes, sans notes internes |
+| Marc | Agent informatique | Les demandes qui lui sont affectées |
+| Sophie | Responsable de la gestion des demandes (superviseure) | Les demandes de l'équipe qu'elle supervise |
+
+Un autre employé ne peut pas consulter la demande de Laura. L'appartenance à l'équipe et les affectations doivent être vérifiées côté serveur à partir de données de confiance. Le rôle seul ne donne pas accès à toutes les demandes de l'organisation.
+
+## Poste de Sophie
+
+**Intitulé : responsable de la gestion des demandes de service.**
+
+Mission : organiser le travail de son équipe, attribuer les nouvelles demandes et contrôler leur clôture. Sophie est superviseure métier, sans être administratrice technique du système.
+
+### Tâches
+
+1. Consulter les nouvelles demandes de son équipe.
+2. Lire leur contenu pour comprendre le besoin.
+3. Affecter chaque demande à un agent de son équipe.
+4. Suivre les demandes affectées, en cours et résolues.
+5. Consulter ou ajouter des notes internes dans son périmètre, selon la permission explicite retenue pour la supervision.
+6. Vérifier la résolution décrite par l'agent et fermer uniquement une demande RESOLVED.
+7. Consulter les refus ou erreurs affichés et agir sans contourner les contrôles.
+
+### Limites
+
+- Aucun accès aux demandes d'une autre équipe par défaut.
+- Impossible de fermer directement une demande NEW, ASSIGNED ou IN_PROGRESS.
+- Aucun droit implicite de gestion des comptes, des secrets ou de la base de données.
+- Les priorités, délais contractuels, notifications, pièces jointes et réaffectations ne sont pas définis à ce stade. Ils ne sont pas ajoutés implicitement au périmètre.
+
+Le sujet exige que les notes internes soient réservées aux agents autorisés. Pour notre conception, la superviseure dispose aussi d'une permission interne explicite dans son équipe; confirmer cette interprétation avec l'enseignant si nécessaire. Les notes ne sont jamais envoyées aux employés dans les réponses API.
+
+## Espace de gestion envisagé pour Sophie
+
+Un tableau de demandes filtrable par état, limité à son équipe, puis une fiche de demande avec les informations utiles, l'agent affecté, les notes internes autorisées et les actions permises.
+
+Actions initiales : consulter, filtrer, affecter une nouvelle demande, ajouter une note interne autorisée et fermer une demande résolue. Cet espace est une conception à implémenter; il n'existe pas encore.
+
+## Parcours guidé : REQ-001
+
+| Étape | Acteur | Action | Résultat attendu |
+| --- | --- | --- | --- |
+| 1 | Laura | Créer « Pas de connexion Internet » avec une description | Demande créée avec état initial proposé NEW et propriétaire Laura |
+| 2 | Sophie | Consulter les nouvelles demandes de son équipe | REQ-001 est visible |
+| 3 | Sophie | Affecter REQ-001 à Marc, agent de son équipe | Affectation enregistrée; état proposé ASSIGNED |
+| 4 | Marc | Commencer le traitement | IN_PROGRESS, car une affectation existe |
+| 5 | Marc | Ajouter une note interne sur son intervention | Note accessible seulement aux personnes autorisées |
+| 6 | Marc | Déclarer le problème résolu | RESOLVED |
+| 7 | Sophie | Vérifier la résolution puis fermer | CLOSED |
+| 8 | Laura | Consulter le suivi | État CLOSED visible, sans note interne |
+
+Ce parcours décrit le scénario principal retenu, pas un graphe complet des transitions. La consultation du suivi est prévue; aucune notification automatique ni validation obligatoire par Laura n'est ajoutée.
+
+## Premiers critères d'acceptation
+
+- Sophie voit les demandes de son équipe et peut affecter une nouvelle demande à un agent de cette équipe.
+- Marc ne voit pas REQ-001 avant son affectation et peut la consulter après.
+- Laura peut suivre REQ-001 sans obtenir de notes internes, y compris dans la réponse API.
+- Un autre employé ne peut pas lire REQ-001 en changeant son identifiant.
+- Sophie ne peut pas fermer REQ-001 avant RESOLVED.
+- Marc ne peut pas fermer une demande, même RESOLVED.
+- Sophie ne peut pas consulter ou affecter une demande d'une autre équipe.
+
+Ces critères guideront les contrats puis les tests. L'authentification, les autres permissions et le graphe complet des transitions restent à détailler.
