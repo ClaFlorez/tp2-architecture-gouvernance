@@ -82,8 +82,8 @@ Objectif pédagogique : distinguer les données saisies, les valeurs déterminé
 | Champ | REQ-001 | REQ-002 |
 | --- | --- | --- |
 | Demandeur | Laura | Hugo |
-| Titre | Pas de connexion Internet | Accès à un outil de travail |
-| Description | Depuis 8 h 30, mon ordinateur ne peut plus accéder aux outils de travail. | J'ai besoin d'accéder à l'outil de suivi pour réaliser mes tâches. |
+| Titre | Pas de connexion Internet | Ordinateur bloqué : mot de passe oublié |
+| Description | Depuis 8 h 30, mon ordinateur ne peut plus accéder aux outils de travail. | Je ne peux plus ouvrir ma session sur mon ordinateur professionnel, car j'ai oublié mon mot de passe. |
 | Équipe | Équipe supervisée par Claudia | Même équipe |
 | État initial proposé | NEW | NEW |
 | Agent initial | Aucun | Aucun |
@@ -111,7 +111,9 @@ Le serveur applique ces limites aux consultations individuelles et aux listes. L
 
 Claudia ouvre chaque demande NEW et sélectionne Marc. Le serveur vérifie son rôle, son périmètre, l'appartenance de Marc à l'équipe et l'état de la demande. Pour le parcours initial, une affectation réussie enregistre ensemble l'agent et le nouvel état ASSIGNED. Ce changement doit rester cohérent même en cas d'échec.
 
-Affecter une demande d'accès à Marc ne lui donne pas automatiquement le droit de créer un compte ou d'accorder un privilège dans un système externe. Une éventuelle approbation d'accès devra être définie séparément; aucune intégration de provisionnement n'est incluse ici.
+Affecter REQ-002 à Marc ne constitue pas une preuve d'identité d'Hugo ni une autorisation automatique de réinitialiser un compte. Marc doit suivre la procédure de vérification d'identité approuvée par l'organisation avant toute récupération d'accès. Le ticket ne doit contenir aucun mot de passe, code de récupération ou lien de réinitialisation secret, même dans les notes internes. Le portail suit l'intervention; il n'implémente pas de réinitialisation Windows ou d'annuaire.
+
+Pour rendre l'exercice cohérent, Hugo dispose d'un autre appareil autorisé depuis lequel il peut s'authentifier au portail avec un moyen encore accessible. L'oubli concerne la session de son ordinateur, pas ses identifiants du portail. Si ce moyen n'existe pas, une procédure d'assistance alternative devra être définie; aucun accès anonyme n'est ajouté implicitement.
 
 ### D. Vérifier la compréhension
 
