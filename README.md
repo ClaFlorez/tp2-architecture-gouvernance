@@ -22,6 +22,14 @@ Technologies envisagées : React et FastAPI, avec persistance en mémoire derri�
 
 Voir [la planification](docs/PLANIFICATION.md).
 
+## Vue d'ensemble en croquis
+
+Schémas de conception proposés, en style dessiné à la main et tons orange. Ils ne constituent pas une preuve d'implémentation.
+
+![Parcours des sept livrables](docs/images/livrables-croquis.svg)
+
+![Architecture proposée et dépendances vers le cœur](docs/images/architecture-croquis.svg)
+
 ## Vérifications locales
 
 Les commandes d'installation, de formatage, de lint, de tests et de build seront documentées lorsque la structure technique sera définie. Aucune exécution CI réussie n'est revendiquée à ce stade.

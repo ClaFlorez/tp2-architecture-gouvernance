@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1010" viewBox="0 0 1100 1010" role="img" aria-labelledby="title desc">
+<title id="title">Parcours des sept livrables</title><desc id="desc">Plan de travail en croquis orange : conception, contrats, ADR, implémentation, tests, CI et démonstration. La numérotation L1 à L7 correspond au sujet. Git commence dès le début et les tests accompagnent le développement.</desc>
+<rect width="1100" height="1010" fill="#fffaf3"/>
+<g font-family="Segoe Print, Comic Sans MS, cursive" fill="#62300e">
+<text x="52" y="57" font-size="30">Notre chemin vers la remise</text>
+<path d="M51 72 Q380 65 690 73" fill="none" stroke="#ed8b23" stroke-width="3"/>
+<text x="52" y="108" font-size="18">Ordre de travail proposé · L1 à L7 = numéros du sujet</text>
+<path d="M91 160 Q79 460 92 830" fill="none" stroke="#e58a2b" stroke-width="3"/>
+<g stroke="#c96b16" stroke-width="2" fill="#ffe0b0">
+<path d="M67 149 Q93 133 114 155 Q127 182 101 195 Q72 204 65 176 Z"/>
+<path d="M67 251 Q95 234 116 258 Q125 284 99 298 Q71 303 65 278 Z"/>
+<path d="M67 353 Q95 337 116 359 Q125 387 99 400 Q71 406 65 380 Z"/>
+<path d="M67 455 Q95 439 116 461 Q125 489 99 502 Q71 508 65 482 Z"/>
+<path d="M67 557 Q95 541 116 563 Q125 591 99 604 Q71 610 65 584 Z"/>
+<path d="M67 659 Q95 643 116 665 Q125 693 99 706 Q71 712 65 686 Z"/>
+<path d="M67 761 Q95 745 116 767 Q125 795 99 808 Q71 814 65 788 Z"/>
+</g>
+<g font-size="18" text-anchor="middle"><text x="91" y="175">L1</text><text x="91" y="277">L2</text><text x="91" y="379">L5</text><text x="91" y="481">L3</text><text x="91" y="583">L4</text><text x="91" y="685">L7</text><text x="91" y="787">L6</text></g>
+<g font-size="23"><text x="152" y="171">Concevoir avant de coder</text><text x="152" y="273">Définir les contrats</text><text x="152" y="375">Justifier une décision dans un ADR</text><text x="152" y="477">Construire les parcours complets</text><text x="152" y="579">Prouver les comportements</text><text x="152" y="681">Versionner et automatiser les contrôles</text><text x="152" y="783">Expliquer et adapter en direct</text></g>
+<g font-size="17"><text x="152" y="201">2 à 4 pages : utilisateurs, règles, frontières, données et risques.</text><text x="152" y="303">Au moins 2 opérations : entrées, réponses, erreurs et répétition.</text><text x="152" y="405">Alternatives, conséquences, statut et responsable d'approbation.</text><text x="152" y="507">Domaine, cas d'utilisation, ports, adaptateurs et interface.</text><text x="152" y="609">Tests valides, invalides, autorisations, doublons et pannes.</text><text x="152" y="711">Installation → format → lint → tests → build + preuve CI.</text><text x="152" y="813">5 à 10 minutes, puis changement demandé par l'enseignant.</text></g>
+<path d="M49 856 L1044 852 L1048 967 L52 970 Z" stroke="#c96b16" stroke-width="2" fill="#ffecd1"/>
+<text x="73" y="889" font-size="20">Tout au long du projet</text><text x="73" y="920" font-size="17">Git dès le départ · Tests pendant le développement · Documentation à jour</text><text x="73" y="950" font-size="17">État actuel : planification. Implémentation et exécution CI encore à réaliser.</text>
+</g></svg>

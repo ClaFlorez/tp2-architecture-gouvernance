@@ -1,5 +1,11 @@
 # Planification du projet
 
+![Parcours des sept livrables, en croquis orange](images/livrables-croquis.svg)
+
+![Architecture proposée, en croquis orange](images/architecture-croquis.svg)
+
+Les schémas illustrent la conception proposée. La transaction, la reprise et les permissions détaillées restent à préciser avant l'implémentation.
+
 ## 1. Cadrage
 
 - Définir le contexte, les utilisateurs et la matrice des permissions.
