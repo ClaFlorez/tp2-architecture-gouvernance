@@ -1,0 +1,162 @@
+TP2 · Sortie locale des contrôles du workflow
+
+Exécution sous Linux, avec un environnement Python neuf et npm ci.
+Chromium 158 déjà installé localement. GitHub Actions installe son navigateur via Playwright.
+Les contrôles ont réussi localement. Aucune exécution GitHub Actions hébergée n’est attestée ici.
+
++ git rev-parse HEAD
+a8be7d30d0a390190981ae146001aae536acfc4c
++ ../ci-venv/bin/python --version
+Python 3.12.16
++ node --version
+v24.22.3
++ /tmp/chromium --version
+Chromium 158.0.8127.0
++ ../ci-venv/bin/python -m pip install -r requirements.txt
+Collecting annotated-doc==0.0.7 (from -r requirements.txt (line 3))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r requirements.txt (line 5))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r requirements.txt (line 7))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi==2026.11.20 (from -r requirements.txt (line 12))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting click==8.5.1 (from -r requirements.txt (line 16))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.165.1 (from -r requirements.txt (line 18))
+  Using cached fastapi-0.165.1-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r requirements.txt (line 20))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting httpcore==1.0.9 (from -r requirements.txt (line 24))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting httpx==0.28.1 (from -r requirements.txt (line 26))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting idna==3.21 (from -r requirements.txt (line 28))
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting opentelemetry-api==1.46.1 (from -r requirements.txt (line 32))
+  Using cached opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting pydantic==2.14.4 (from -r requirements.txt (line 34))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic-core==2.50.5 (from -r requirements.txt (line 36))
+  Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting ruff==0.11.13 (from -r requirements.txt (line 38))
+  Using cached ruff-0.11.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+Collecting starlette==1.10.0 (from -r requirements.txt (line 40))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-extensions==4.16.0 (from -r requirements.txt (line 42))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection==0.4.5 (from -r requirements.txt (line 51))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting uvicorn==0.55.0 (from -r requirements.txt (line 55))
+  Using cached uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached fastapi-0.165.1-py3-none-any.whl (159 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached ruff-0.11.13-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached uvicorn-0.55.0-py3-none-any.whl (87 kB)
+Installing collected packages: typing-extensions, ruff, idna, h11, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.165.1 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 opentelemetry-api-1.46.1 pydantic-2.14.4 pydantic-core-2.50.5 ruff-0.11.13 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: ../ci-venv/bin/python -m pip install --upgrade pip
++ npm ci --prefix frontend
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn deprecated eslint@9.28.0: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 225 packages in 2s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ ../ci-venv/bin/python -m ruff format --check portail tests
+8 files already formatted
++ npm --prefix frontend run format
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portail-boreale@1.0.0 format
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
++ ../ci-venv/bin/python -m ruff check portail tests
+All checks passed!
++ npm --prefix frontend run lint
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portail-boreale@1.0.0 lint
+> eslint .
+
++ npm --prefix frontend audit --audit-level=high
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+found 0 vulnerabilities
++ ../ci-venv/bin/python -m unittest discover -s tests -v
+/workspace/scratch/755d5dcf1e35/ci-venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_parallel_duplicate_has_one_effect (test_portal.ApplicationTest.test_parallel_duplicate_has_one_effect) ... ok
+test_team_and_explicit_internal_permission (test_portal.ApplicationTest.test_team_and_explicit_internal_permission) ... ok
+test_assign_requires_an_agent_and_supervisor (test_portal.PortalHTTPTest.test_assign_requires_an_agent_and_supervisor) ... ok
+test_auth_and_client_fields (test_portal.PortalHTTPTest.test_auth_and_client_fields) ... ok
+test_creation_valid_and_invalid (test_portal.PortalHTTPTest.test_creation_valid_and_invalid) ... ok
+test_duplicate_creation_and_note (test_portal.PortalHTTPTest.test_duplicate_creation_and_note) ... ok
+test_read_missing_and_scope (test_portal.PortalHTTPTest.test_read_missing_and_scope) ... ok
+test_storage_error_is_atomic_and_retryable (test_portal.PortalHTTPTest.test_storage_error_is_atomic_and_retryable) ... ok
+test_transition_and_supervisor_only_closing (test_portal.PortalHTTPTest.test_transition_and_supervisor_only_closing) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.252s
+
+OK
++ ../ci-venv/bin/python -m compileall -q portail tests
++ npm --prefix frontend run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portail-boreale@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 29 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.28 kB
+dist/assets/index-BdXPWmFW.css    3.09 kB │ gzip:  1.30 kB
+dist/assets/index-B8IssmB-.js   194.73 kB │ gzip: 61.52 kB
+✓ built in 726ms
++ NO_PROXY=localhost,127.0.0.1
++ no_proxy=localhost,127.0.0.1
++ CHROMIUM_PATH=../chromium-ci
++ TP2_PYTHON=../ci-venv/bin/python
++ npm --prefix frontend test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> portail-boreale@1.0.0 test
+> playwright test
+
+[WebServer] INFO:     Started server process [343]
+[WebServer] INFO:     Waiting for application startup.
+
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+
+
+Running 1 test using 1 worker
+
+(node:344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] tests/portal.spec.js:12:1 › affiche la panne et les refus, puis traite la demande après nouvelle tentative
+  1 passed (2.5s)
