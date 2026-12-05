@@ -16,3 +16,6 @@ output/
 tmp/
 .DS_Store
 Thumbs.db
+.ruff_cache/
+test-results/
+playwright-report/

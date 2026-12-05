@@ -1,0 +1,25 @@
+{
+  "name": "portail-boreale",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "format": "prettier --check .",
+    "lint": "eslint .",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.28.0",
+    "@playwright/test": "1.65.2",
+    "eslint": "9.28.0",
+    "eslint-plugin-react": "7.37.5",
+    "globals": "16.2.0",
+    "prettier": "3.5.3",
+    "vite": "6.4.6"
+  }
+}
