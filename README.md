@@ -1,47 +1,54 @@
-# TP2 - Architecture et gouvernance
+# TP2 · Architecture et gouvernance
 
-Projet : portail de demandes de service.
+Portail Boréale de suivi des demandes de service. Laura et Hugo ouvrent et suivent leurs demandes, Marc traite les demandes affectées, Claudia supervise l’affectation et la clôture. Le cœur Python est indépendant de FastAPI, de React et de la persistance.
 
-## État du projet
+## Démarrer sur Windows
 
-Phase de planification. L'application, les tests et le pipeline CI ne sont pas encore implémentés.
+Depuis la racine du projet, avec Python 3.12 et Node.js 22 installés, dans PowerShell :
 
-Technologies envisagées : React et FastAPI, avec persistance en mémoire derrière un port remplaçable. Leur admissibilité doit être confirmée auprès de l'enseignant.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm.cmd ci --prefix frontend
+npm.cmd --prefix frontend run build
+.\.venv\Scripts\python.exe -m portail
+```
+
+Ouvrir [le portail local](http://127.0.0.1:8000). Sélectionner Laura, Hugo, Marc ou Claudia, puis saisir `demo-tp2`. Les comptes et les données sont fictifs. Le serveur de démonstration écoute sur la boucle locale et conserve les données pendant la vie du processus.
+
+Pour provoquer une seule panne de sauvegarde, démarrer le serveur avec `--fail-once`. La seconde tentative du formulaire réutilise la clé si les champs restent identiques. `--port 8001` permet de lancer une seconde instance indépendante.
 
 ## Livrables
 
-| Livrable | État |
+| Livrable | Fichier ou dossier |
 | --- | --- |
-| 1. Fiche de conception (2 à 4 pages) | À rédiger |
-| 2. Contrats (au moins deux opérations) | À définir |
-| 3. Implémentation | À réaliser |
-| 4. Tests et résultats | À réaliser |
-| 5. ADR | À rédiger |
-| 6. Démonstration et changement en direct | À préparer |
-| 7. Versionnement et pipeline CI avec preuve | Dépôt initial; CI à réaliser |
+| 1. Fiche de conception | [Fiche de conception PDF](docs/TP2-Fiche-de-conception.pdf) |
+| Diagrammes et tableaux | [Planches à tracer à la main](docs/TP2-Planches-a-tracer.pdf) |
+| 2. Contrats | [Contrat HTTP](docs/CONTRATS.md) |
+| 3. Implémentation | [Backend et cœur applicatif](portail), [interface React](frontend/src) |
+| 4. Vérification | [Matrice et vérifications](docs/VERIFICATION.md), [tests Python](tests), [test navigateur](frontend/tests) |
+| 5. Décision | [ADR 001](docs/ADR-001.md) |
+| 6. Présentation | [Démonstration en classe et changement en direct](docs/DEMONSTRATION.md) |
+| 7. Versionnement et pipeline | [Workflow GitHub Actions](.github/workflows/ci.yml), [résultats locaux](docs/RESULTATS-CI.txt) |
 
-Voir [la planification](docs/PLANIFICATION.md).
+Les documents de cadrage d’origine restent disponibles : [planification](docs/PLANIFICATION.md), [rôles et parcours](docs/ROLES_ET_PARCOURS.md), [permissions et états](docs/PERMISSIONS_ET_ETATS.md), [sécurité](docs/SECURITE.md), [CI/CD](docs/PIPELINE_ET_DEPLOIEMENT.md), [sécurité des workflows](docs/SECURITE_PIPELINE.md) et [collaboration](docs/COLLABORATION_ET_CONTROLES.md). Ils décrivent les propositions de départ. Pour le comportement livré, consulter les contrats et les tests.
 
-Le [plan CI/CD staging vers production sur WHC](docs/PIPELINE_ET_DEPLOIEMENT.md) décrit les contrôles du code et du README, la première publication et les mises à jour. Il n'est pas encore configuré ni exécuté.
+## Répéter les contrôles de la CI
 
-Les [exigences de sécurité des workflows YAML](docs/SECURITE_PIPELINE.md) définissent les protections prévues et le principe d'un déploiement adaptable à l'hébergement.
+Après installation, remplacer `python` par `.\.venv\Scripts\python.exe` sous Windows ou `.venv/bin/python` sous Linux/macOS si l’environnement virtuel est inactif. Sous PowerShell, `npm.cmd` et `npx.cmd` évitent de dépendre de la stratégie d’exécution des scripts PowerShell.
 
-Le [guide de collaboration et de contrôle des changements](docs/COLLABORATION_ET_CONTROLES.md) explique le flux prévu pour plusieurs développeurs, les conflits et les cas de refus. Les protections restent à configurer et vérifier.
+```text
+python -m ruff format --check portail tests
+npm --prefix frontend run format
+python -m ruff check portail tests
+npm --prefix frontend run lint
+npm --prefix frontend audit --audit-level=high
+python -m unittest discover -s tests -v
+python -m compileall -q portail tests
+npm --prefix frontend run build
+cd frontend
+npx --no-install playwright install chromium
+npm test
+```
 
-Les exercices définissent les [rôles de Laura, Hugo, Marc et Claudia et le parcours de deux demandes](docs/ROLES_ET_PARCOURS.md).
-
-L'[exercice 3 détaille les permissions et les états proposés](docs/PERMISSIONS_ET_ETATS.md), avant rédaction des contrats et implémentation.
-
-La sécurité est intégrée dès la conception : voir le [plan de sécurité et les menaces](docs/SECURITE.md). Ces protections sont planifiées, pas encore implémentées.
-
-## Vue d'ensemble en croquis
-
-Schémas de conception proposés, en style dessiné à la main et tons orange. Ils ne constituent pas une preuve d'implémentation.
-
-![Parcours des sept livrables](docs/images/livrables-croquis.svg)
-
-![Architecture proposée et dépendances vers le cœur](docs/images/architecture-croquis.svg)
-
-## Vérifications locales
-
-Les commandes d'installation, de formatage, de lint, de tests et de build seront documentées lorsque la structure technique sera définie. Aucune exécution CI réussie n'est revendiquée à ce stade.
+Activer l’environnement virtuel avant `npm test`, ou définir `TP2_PYTHON` avec le chemin absolu de son exécutable. Sous Linux CI, Playwright installe aussi ses bibliothèques système via `--with-deps`. Un Chromium déjà installé peut être sélectionné avec `CHROMIUM_PATH`.
