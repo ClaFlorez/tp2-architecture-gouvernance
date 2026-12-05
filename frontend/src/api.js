@@ -15,7 +15,14 @@ export async function api(auth, path, { key, body } = {}) {
   } catch {
     throw new Error("Connexion indisponible. Réessayez la même action.");
   }
-  const data = await response.json();
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error(
+      "Réponse du serveur indisponible. Réessayez la même action.",
+    );
+  }
   if (!response.ok) {
     const message =
       response.status === 403 ? `Accès refusé. ${data.message}` : data.message;

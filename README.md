@@ -4,7 +4,7 @@ Portail Boréale de suivi des demandes de service. Laura et Hugo ouvrent et suiv
 
 ## Démarrer sur Windows
 
-Depuis la racine du projet, avec Python 3.12 et Node.js 22 installés, dans PowerShell :
+Depuis la racine du projet, avec Python 3.12 et Node.js 24 installés, dans PowerShell :
 
 ```powershell
 py -3.12 -m venv .venv
