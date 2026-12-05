@@ -31,7 +31,7 @@ Pour provoquer une seule panne de sauvegarde, démarrer le serveur avec `--fail-
 | 6. Présentation | [Démonstration en classe et changement en direct](docs/DEMONSTRATION.md) |
 | 7. Versionnement et pipeline | [Workflow GitHub Actions](.github/workflows/ci.yml), [résultats locaux](docs/RESULTATS-CI.txt) |
 
-Les documents de cadrage d’origine restent disponibles : [planification](docs/PLANIFICATION.md), [rôles et parcours](docs/ROLES_ET_PARCOURS.md), [permissions et états](docs/PERMISSIONS_ET_ETATS.md), [sécurité](docs/SECURITE.md), [CI/CD](docs/PIPELINE_ET_DEPLOIEMENT.md), [sécurité des workflows](docs/SECURITE_PIPELINE.md) et [collaboration](docs/COLLABORATION_ET_CONTROLES.md). Ils décrivent les propositions de départ. Pour le comportement livré, consulter les contrats et les tests.
+Les documents complémentaires restent disponibles : [sécurité](docs/SECURITE.md), [CI/CD](docs/PIPELINE_ET_DEPLOIEMENT.md), [sécurité des workflows](docs/SECURITE_PIPELINE.md) et [collaboration](docs/COLLABORATION_ET_CONTROLES.md). Ils présentent des exigences et des propositions de gouvernance ; ils ne prouvent pas que ces protections ou le déploiement sont configurés. Pour le comportement livré, consulter les contrats, les tests et la fiche de conception. Les anciens exercices de planification, de rôles et de permissions ainsi que leurs croquis restent consultables dans l’historique Git.
 
 ## Répéter les contrôles de la CI
 
